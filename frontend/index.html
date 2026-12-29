@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM Entertainment | Cartelera y Shows en Vivo</title>
+    <link rel="icon" type="image/png" href="img/favicon.jpg">
+    <link rel="apple-touch-icon" href="img/favicon.jpg">
+    <meta name="description" content="Agenda oficial de teatro, música y giras nacionales producidas por MM Entertainment. Sacá tus entradas directo en la ticketera oficial.">
+    <!-- Open Graph para compartir por WhatsApp / Instagram -->
+    <meta property="og:title" content="MM Entertainment | Cartelera Oficial">
+    <meta property="og:description" content="Próximas funciones de teatro y shows en vivo en Buenos Aires y todo el país.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand">
+                <span class="brand-mm">MM</span>
+                <span class="brand-sub">ENTERTAINMENT</span>
+            </a>
+            <nav class="main-nav">
+                <a href="#cartelera">Cartelera</a>
+                <a href="#producciones">Producciones</a>
+                <a href="#contacto">Contacto</a>
+                <a href="admin.html" class="nav-admin">Admin</a>
+            </nav>
+            <a href="#cartelera" class="btn-gold btn-sm">Comprar entradas</a>
+        </div>
+    </header>
+
+    <!-- HERO CON MARQUESINA -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow">TEATRO · MÚSICA · SHOWS EN VIVO</p>
+                <h1>
+                    LLEVAMOS LA<br>
+                    EXPERIENCIA<br>
+                    <span class="gold-text">EN VIVO</span> A<br>
+                    OTRO NIVEL
+                </h1>
+                <p class="hero-desc">
+                    MM Entertainment produce obras de teatro y shows en vivo en Buenos Aires
+                    y de gira por todo el país. Elegí tu ciudad y sacá tus entradas directo en la ticketera oficial.
+                </p>
+                <div class="hero-actions">
+                    <a href="#cartelera" class="btn-gold">Ver cartelera</a>
+                    <a href="#contacto" class="btn-outline">Contratar un show</a>
+                </div>
+            </div>
+
+            <!-- Marquesina dinámica -->
+            <div class="marquee-frame" id="hero-marquee">
+                <div class="marquee-inner">
+                    <p class="marquee-tag">PRÓXIMO ESTRENO DESTACADO</p>
+                    <h2 id="marquee-titulo">CARGANDO...</h2>
+                    <p id="marquee-desc" class="marquee-desc"></p>
+                    <p id="marquee-meta" class="marquee-meta"></p>
+                    <div class="marquee-buttons">
+                        <a id="marquee-link" href="#cartelera" target="_blank" rel="noopener noreferrer" class="btn-gold btn-sm">Entradas</a>
+                        <button id="marquee-filtrar" type="button" class="btn-outline btn-sm">Ver toda la gira</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARTELERA TIPO TICKETS -->
+    <main id="cartelera" class="section-cartelera">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">CARTELERA</p>
+                    <h2>PRÓXIMAS FUNCIONES</h2>
+                    <p class="section-note">Horarios y ubicaciones finales en la ticketera oficial de cada función.</p>
+                </div>
+                <div class="filtros-wrap">
+                    <div class="filter-pills" id="filter-pills">
+                        <button class="pill active" data-filter="all">Todo</button>
+                        <button class="pill" data-filter="cat:Teatro">Teatro</button>
+                        <button class="pill" data-filter="cat:Música">Música</button>
+                        <button class="pill" data-filter="reg:Buenos Aires">Buenos Aires</button>
+                        <button class="pill" data-filter="reg:Interior">Interior</button>
+                    </div>
+                    <input type="search" id="buscador" class="search-input" placeholder="Buscar show, ciudad o teatro...">
+                </div>
+            </div>
+
+            <div id="active-filter-bar" class="active-filter-bar oculto">
+                <span id="active-filter-text"></span>
+                <button id="btn-limpiar-filtro" type="button">Quitar filtro ×</button>
+            </div>
+
+            <div id="tickets-grid" class="tickets-grid">
+                <p class="estado-msg">Cargando cartelera...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- PRODUCCIONES EN GIRA -->
+    <section id="producciones" class="section-producciones">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">PRODUCCIONES</p>
+                    <h2>EN GIRA Y EN CARTEL</h2>
+                </div>
+                <p class="section-note">Tocá cualquier producción para filtrar sus fechas en cartelera.</p>
+            </div>
+            <div id="producciones-grid" class="producciones-grid"></div>
+        </div>
+    </section>
+
+    <!-- CONTACTO Y FOOTER -->
+    <footer id="contacto" class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="brand">
+                    <span class="brand-mm">MM</span>
+                    <span class="brand-sub">ENTERTAINMENT</span>
+                </div>
+                <p class="footer-copy">Producción de teatro, música y giras nacionales en Argentina.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contrataciones y Prensa</h4>
+                <a href="mailto:contacto@mmentertainment.com.ar">contacto@mmentertainment.com.ar</a>
+                <a href="https://wa.me/5491100000000" target="_blank" rel="noopener noreferrer">WhatsApp Producción</a>
+            </div>
+            <div class="footer-col">
+                <h4>Redes y Agenda</h4>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://linktr.ee" target="_blank" rel="noopener noreferrer">Linktree</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/cartelera.js"></script>
+    <!-- SweetAlert2 (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

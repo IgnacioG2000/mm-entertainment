@@ -1,0 +1,16 @@
+# Entornos y secretos
+backend/.env
+backend/venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Archivos subidos localmente
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

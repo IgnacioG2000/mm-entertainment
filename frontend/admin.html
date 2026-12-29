@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM Entertainment</title>
+    <link rel="icon" type="image/png" href="img/favicon.jpg">
+    <link rel="apple-touch-icon" href="img/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- PANTALLA DE ACCESO CON CLAVE -->
+    <section id="login-screen" class="login-wrap">
+        <div class="login-card">
+            <div class="lock-badge">ACCESO RESTRINGIDO</div>
+            <p class="eyebrow">PANEL DE ADMINISTRACIÓN</p>
+            <h1>MM ENTERTAINMENT</h1>
+            <p class="login-sub">Ingresá la clave de acceso para cargar, editar o dar de baja funciones.</p>
+
+            <form id="login-form">
+                <label for="admin-pass">Clave de acceso</label>
+                <div class="pass-field">
+                    <input type="password" id="admin-pass" placeholder="Ingresá tu clave..." required autocomplete="current-password">
+                    <button type="button" id="btn-toggle-pass" class="btn-eye" aria-label="Mostrar u ocultar clave">Mostrar</button>
+                </div>
+                <button type="submit" id="btn-login-submit" class="btn-gold full">Ingresar al panel</button>
+                <p id="login-error" class="error-msg"></p>
+            </form>
+
+            <div class="login-footer">
+                <a href="index.html">← Volver a la cartelera pública</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANEL CMS (SOLO VISIBLE TRAS VALIDAR CLAVE) -->
+    <div id="cms-screen" class="cms-wrap oculto">
+        <header class="cms-header">
+            <div>
+                <p class="eyebrow">CARTELERA</p>
+                <h1>MM ENTERTAINMENT</h1>
+            </div>
+            <div class="cms-header-actions">
+                <a href="index.html" target="_blank" class="btn-outline">Ver web pública ↗</a>
+                <button id="btn-open-pass-modal" type="button" class="btn-outline">Cambiar clave</button>
+                <button id="btn-logout" type="button" class="btn-outline btn-logout-style">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <section class="kpi-grid">
+            <div class="kpi-card"><span class="kpi-label">Shows totales</span><strong id="kpi-total">0</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Activos</span><strong id="kpi-activos">0</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Agotados</span><strong id="kpi-agotados">0</strong></div>
+            <div class="kpi-card"><span class="kpi-label">En marquesina</span><strong id="kpi-destacado">-</strong></div>
+        </section>
+
+        <section class="panel-box">
+            <div class="panel-box-head">
+                <h2 id="form-titulo">Cargar nueva función</h2>
+                <button id="btn-cancelar" type="button" class="btn-outline btn-xs oculto">Cancelar edición</button>
+            </div>
+
+            <form id="show-form" class="form-grid">
+                <input type="hidden" id="show-id">
+
+                <div class="field">
+                    <label for="titulo">Título del show *</label>
+                    <input type="text" id="titulo" placeholder="Ej: Drácula II: Resurrección" required>
+                </div>
+
+                <div class="field">
+                    <label for="subtitulo">Descripción corta</label>
+                    <input type="text" id="subtitulo" placeholder="Ej: Gira Nacional 2027">
+                </div>
+
+                <div class="field">
+                    <label for="categoria">Categoría *</label>
+                    <select id="categoria">
+                        <option value="Teatro">Teatro</option>
+                        <option value="Música">Música</option>
+                        <option value="Familiar">Familiar</option>
+                        <option value="Stand Up">Stand Up</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="region">Región *</label>
+                    <select id="region">
+                        <option value="Buenos Aires">Buenos Aires</option>
+                        <option value="Interior">Interior</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="ciudad">Ciudad *</label>
+                    <input type="text" id="ciudad" placeholder="Ej: Rosario, Santa Fe" required>
+                </div>
+
+                <div class="field">
+                    <label for="teatro">Teatro / Sala *</label>
+                    <input type="text" id="teatro" placeholder="Ej: Teatro Broadway" required>
+                </div>
+
+                <div class="field">
+                    <label for="fecha">Fecha *</label>
+                    <input type="date" id="fecha" required>
+                </div>
+
+                <div class="field">
+                    <label for="fecha_texto">Texto corto de fecha (opcional, ej: 26/27)</label>
+                    <input type="text" id="fecha_texto" placeholder="Dejar vacío para usar el día automático">
+                </div>
+
+                <div class="field">
+                    <label for="hora">Hora *</label>
+                    <input type="time" id="hora" value="21:00" required>
+                </div>
+
+                <div class="field">
+                    <label for="ticketera">Ticketera *</label>
+                    <input type="text" id="ticketera" placeholder="Ej: Ticketek, Plateanet, EntradaWeb" required>
+                </div>
+
+                <div class="field full">
+                    <label for="link_compra">Link directo de compra *</label>
+                    <input type="url" id="link_compra" placeholder="https://..." required>
+                </div>
+
+                <div class="field">
+                    <label for="imagen_url">URL del flyer (o subí un archivo al lado)</label>
+                    <input type="url" id="imagen_url" placeholder="https://...">
+                </div>
+
+                <div class="field">
+                    <label for="flyer-file">Subir flyer desde tu compu (JPG/PNG/WEBP)</label>
+                    <input type="file" id="flyer-file" accept=".jpg,.jpeg,.png,.webp">
+                    <span id="upload-status" class="hint"></span>
+                </div>
+
+                <div class="checks full">
+                    <label><input type="checkbox" id="destacado"> Destacar en marquesina Hero</label>
+                    <label><input type="checkbox" id="agotado"> Entradas agotadas</label>
+                    <label><input type="checkbox" id="activo" checked> Visible en cartelera</label>
+                </div>
+
+                <div class="full">
+                    <button type="submit" class="btn-gold">Guardar función</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel-box">
+            <div class="panel-box-head">
+                <h2>Funciones cargadas</h2>
+                <input type="search" id="admin-search" class="admin-search" placeholder="Filtrar tabla...">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Show</th>
+                            <th>Lugar</th>
+                            <th>Ticketera</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-shows"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL PARA CAMBIAR CLAVE -->
+    <div id="pass-modal" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="modal-pass-title">
+        <div class="modal-card">
+            <div class="panel-box-head">
+                <h2 id="modal-pass-title">Cambiar clave de acceso</h2>
+                <button type="button" id="btn-close-pass-modal" class="btn-outline btn-xs">Cerrar ×</button>
+            </div>
+            <form id="change-pass-form" class="modal-form">
+                <div class="field">
+                    <label for="pass-actual">Clave actual</label>
+                    <input type="password" id="pass-actual" required>
+                </div>
+                <div class="field">
+                    <label for="pass-nueva">Nueva clave (mínimo 6 caracteres)</label>
+                    <input type="password" id="pass-nueva" minlength="6" required>
+                </div>
+                <div class="field">
+                    <label for="pass-confirm">Confirmar nueva clave</label>
+                    <input type="password" id="pass-confirm" minlength="6" required>
+                </div>
+                <p id="pass-change-msg" class="error-msg"></p>
+                <button type="submit" class="btn-gold full">Actualizar clave</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/config.js"></script>
+    <script src="js/swal-utils.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
