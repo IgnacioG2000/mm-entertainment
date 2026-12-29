@@ -110,13 +110,3 @@ mm-entertainment-v1-teatral-v3/
 2. Para administrar la cartelera, entrá a `frontend/admin.html` e ingresá la contraseña definida en `ADMIN_PASSWORD` (por defecto `mm_admin_2026`). Desde el botón **Cambiar clave** adentro del CMS se puede actualizar en cualquier momento.
 
 ---
-
-## Nota para pasar a producción
-
-- En `frontend/js/config.js` actualizá `API_ORIGIN` con la URL pública del backend.
-- En `backend/.env` restringí `CORS_ORIGINS` al dominio real del frontend (ej. `https://mmentertainment.com.ar`) y configurá `FLASK_DEBUG=false`.
-- Para subir flyers en servidores con disco efímero (Railway / Render), conectá `/api/admin/upload` con Cloudinary o S3.
-- Para correr el backend en servidor Linux/Railway/Render:
-  ```bash
-  gunicorn -w 2 -b 0.0.0.0:8080 app:app
-  ```
